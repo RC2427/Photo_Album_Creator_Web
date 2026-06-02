@@ -1,4 +1,4 @@
-# 📷 Photo Album Tool
+# 📷 Photo Album Creator
 
 A lightweight desktop utility for photographers and event organizers to quickly curate photo albums from large image collections.
 
