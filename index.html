@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Album Tool - Smart Photo Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Black and Gold Palette */
+            --bg: #050505;
+            --card: #121212;
+            --border: #262626;
+            --text: #f8fafc;
+            --muted: #a1a1aa;
+            --primary: #f59e0b; /* Metallic Gold */
+            --primary-hover: #e6c555;
+            --gradient: linear-gradient(135deg, #f59e0b 0%, #d4af37 50%, #997a15 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Navbar */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 90px 0 60px 0;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: var(--primary);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lead {
+            font-size: 1.25rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: #000000; /* Black text for contrast on gold */
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-meta {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 48px;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 32px;
+            border-radius: 12px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .icon {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* Workflow Section */
+        .steps {
+            padding: 60px 0;
+            background: #0a0a0a;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--gradient);
+            color: #000000;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+        }
+
+        /* Responsive UI adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .hero { padding: 60px 0 40px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">📸 Photo Album Tool</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Call to Action -->
+        <section class="hero">
+            <div class="container">
+                <span class="badge">v1.0.0 Now Available</span>
+                <h1>Organize & Match Your Local Photos <span>Instantly</span></h1>
+                <p class="lead">A lightning-fast standalone utility that detects naming prefixes, copies missing assets into structure, and eliminates manual searching clutter.</p>
+                
+                <!-- REPLACE # WITH YOUR ACTUAL DOWNLOAD LINK (e.g. GitHub release link or hosting path) -->
+                <a href="PhotoAlbumTool.zip" class="btn btn-primary" download>
+                    Download for Windows (.exe)
+                </a>
+                <span class="btn-meta">Standalone executable • No installation required</span>
+            </div>
+        </section>
+
+        <!-- Steps Section -->
+        <section class="steps">
+            <div class="container">
+                <h2 class="section-title">How It Works</h2>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Select Sources</h4>
+                            <p>Pick your raw photos folder along with your structured input manifest list.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Smart Matching</h4>
+                            <p>The engine automatically detects patterns, matching filenames with missing sequences regardless of variation.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Seamless Copying</h4>
+                            <p>Review matches instantly, skip existing items cleanly, and compile your outputs to a target destination.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Features Grid -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Engine Features</h2>
+                <div class="grid">
+                    <div class="card">
+                        <span class="icon">⚡</span>
+                        <h3>No Background Bloat</h3>
+                        <p>Equipped with an intelligent heartbeat monitor. The second you close your browser tab, the lightweight background thread safely exits to save system memory.</p>
+                    </div>
+                    <div class="card">
+                        <span class="icon">🔍</span>
+                        <h3>Smart Prefix Detection</h3>
+                        <p>No tedious configurations needed. The regex helper naturally isolates sequence numbers and string prefixes on the fly.</p>
+                    </div>
+                    <div class="card">
+                        <span class="icon">🛡️</span>
+                        <h3>Collision Protection</h3>
+                        <p>Opt to skip duplicate items cleanly or overwrite files depending on your layout requirements, guaranteeing data integrity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Photo Album Tool. Built for clean and rapid asset workflows.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
